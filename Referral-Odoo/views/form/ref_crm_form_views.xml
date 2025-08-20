@@ -1,0 +1,38 @@
+<odoo>
+    <data>
+        <!-- Inherit the CRM Lead form view -->
+        <record id="res_crm_record_view_form_ref" model="ir.ui.view">
+            <field name="name">ref.crm</field>
+            <field name="model">crm.lead</field>
+            <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='user_id']" position="after">
+                    <field name="service_id" string="Service" />
+
+                    <!-- <field name="prize_range_id" string="Prize Range" />
+
+                    <field name="deal_done" string="Deal Prize" /> -->
+
+                    <field name="escalation_count"/>
+
+                    <field name="expected_budget" string="Expected Budget" />
+
+                    <field name="co_ordinator" widget="many2many_tags" string="Co-ordinator" />
+
+                    <field name="referral_partner" string="Referral Partner" />
+                    <field name="agent_id" string="Agent" />
+                    <field name="create_date" string="create_date" readonly="0"/>
+                     <field name="write_date" string="write_date" readonly="0"/>
+
+                </xpath>
+
+                <xpath expr="//field[@name='phone']" position="after">
+                    <group>
+                        <field name="commission_percentage_agent"/>
+                        <field name="commission_percentage"/>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

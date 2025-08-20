@@ -1,0 +1,43 @@
+<odoo>
+    <record id="view_ref_teams_socialmedia_form" model="ir.ui.view">
+        <field name="name">ref.teams.socialmedia.form</field>
+        <field name="model">ref.teams.socialmedia</field>
+        <field name="arch" type="xml">
+            <form string="Social Media">
+                <group>
+                    <field name="title"/>
+                    <field name="icon" widget="image" options="{'size': [100, 100]}"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ref_teams_socialmedia_tree" model="ir.ui.view">
+        <field name="name">ref.teams.socialmedia.tree</field>
+        <field name="model">ref.teams.socialmedia</field>
+        <field name="arch" type="xml">
+            <tree string="Social Media">
+                <field name="title"/>
+                <field name="icon" widget="image" options="{'size': [100, 100]}" />
+                <!-- <field name="link"/> -->
+            </tree>
+        </field>
+    </record>
+
+
+
+    <record id="action_ref_teams_socialmedia" model="ir.actions.act_window">
+        <field name="name">Social Media</field>
+        <field name="res_model">ref.teams.socialmedia</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    
+
+    <menuitem id="menu_ref_teams_socialmedia_root"
+              name="Social Media Icons"
+              parent="menu_category_teams"
+              action="action_ref_teams_socialmedia"
+              sequence="3"/>
+
+</odoo>

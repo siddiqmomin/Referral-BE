@@ -1,0 +1,71 @@
+<odoo>
+    <data>
+
+
+        <record id="view_heder_tree" model="ir.ui.view">
+            <field name="name">ref.headermenu.tree</field>
+            <field name="model">ref.headermenu</field>
+            <field name="arch" type="xml">
+                <tree>
+                     <field name="sequence_number" widget="handle" />
+                    <field name="title" />
+                </tree>
+            </field>
+        </record>
+
+
+        <record id="view_heder_form" model="ir.ui.view">
+            <field name="name">ref.headermenu.form</field>
+            <field name="model">ref.headermenu</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="title" />
+                            <field name="link" />
+                            
+                              <!-- <field name="button_text" />
+                                 <field name="button_text" />
+                                    <field name="logo" widget="image"/> -->
+                            
+                            <field name="is_active" widget="boolean_toggle"/>
+                            <field name="is_button" widget="boolean_toggle" />
+                           
+                        </group>
+                        <group>
+                            <group>
+                                <field name="submenu">
+                                    <tree>
+                                        <field name="title" />
+                                    </tree>
+                                    <form>
+                                        <sheet>
+                                            <group>
+                                                <field name="title" />
+                                                <field name="link" />
+                                                
+
+                                                <field name="is_active" widget="boolean_toggle"/>
+                                            </group>
+                                        </sheet>
+                                    </form>
+                                </field>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="ref_action_window">
+            <field name="name">ref headermenu</field>
+            <field name="res_model">ref.headermenu</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+
+        <menuitem name="Header" id="ref_menu_header" parent="menu_home_sub"
+            action="ref_action_window" />
+
+    </data>
+</odoo>

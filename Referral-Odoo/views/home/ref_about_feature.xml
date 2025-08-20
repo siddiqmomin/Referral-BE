@@ -1,0 +1,62 @@
+<odoo>
+    <record id="view_aboutus_feature_tree" model="ir.ui.view">
+        <field name="name">ref.aboutus_feature.tree</field>
+        <field name="model">ref.aboutus_features</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="heading"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_aboutus_feature_form" model="ir.ui.view">
+        <field name="name">ref.aboutus_feature.form</field>
+        <field name="model">ref.aboutus_features</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                            <field name="label"/>
+                            <field name="heading"/>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="content_ids">
+                                <tree>
+                                    <field name="heading"/>
+                                </tree>
+                                <form>
+                                    <sheet>
+                                        <group>
+                                            <field name="cart_num"/>
+                                            <field name="label"/>
+                                            <field name="heading"/>
+                                            <field name="description"/>
+                                            <field name="image"/>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ref_aboutus_features" model="ir.actions.act_window">
+        <field name="name">About Us features</field>
+        <field name="res_model">ref.aboutus_features</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'edit': 1,'create': 0}</field>
+        <field name="res_id" ref="Referral-Odoo.default_ref_about_us_features"/> 
+    </record>
+
+    <menuitem 
+        id="menu_about_us_banners_features" 
+        name="About Us Features" 
+        parent="menu_about_us"
+        action="action_ref_aboutus_features"
+    />
+</odoo>

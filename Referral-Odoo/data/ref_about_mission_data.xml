@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="default_ref_about_us_mission" model="ref.aboutus_repeat_main">
+         
+    </record>
+</odoo>

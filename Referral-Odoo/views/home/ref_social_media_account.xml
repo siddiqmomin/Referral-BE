@@ -1,0 +1,32 @@
+<odoo>
+    <record id="view_ref_teams_socialmedia_accounts_tree" model="ir.ui.view">
+        <field name="name">ref.teams.socialmedia.accounts.tree</field>
+        <field name="model">ref.teams.socialmedia.accounts</field>
+        <field name="arch" type="xml">
+            <tree string="Social Media Accounts">
+                <field name="social_media"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_ref_teams_socialmedia_accounts_form" model="ir.ui.view">
+        <field name="name">ref.teams.socialmedia.accounts.form</field>
+        <field name="model">ref.teams.socialmedia.accounts</field>
+        <field name="arch" type="xml">
+            <form string="Social Media Accounts">
+                <group>
+                    <field name="social_media"/>
+                    <field name="link"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ref_teams_socialmedia_accounts" model="ir.actions.act_window">
+        <field name="name">Social Media Accounts</field>
+        <field name="res_model">ref.teams.socialmedia.accounts</field>
+        <field name="view_mode">tree,form</field>
+
+    </record>
+
+</odoo>

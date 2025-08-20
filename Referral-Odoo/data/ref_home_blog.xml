@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Create a record for blog heading -->
+    <record id="ref_blog_data_view" model="blog.heading">
+       
+    </record>
+</odoo>

@@ -1,0 +1,9 @@
+<odoo>
+    <data>
+
+        <record id="why_choose_data_view" model="why.choose">
+
+        </record>
+
+    </data>
+</odoo>

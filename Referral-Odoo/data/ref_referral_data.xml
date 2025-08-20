@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- Email Template for Referral Created -->
+        <record id="email_template_referral_client" model="mail.template">
+            <field name="name">Referral Created Successfully</field>
+            <field name="model_id" ref="Referral-Odoo.model_crm_lead"/>
+            <field name="subject">Confirmation of new referral</field>
+            <field name="description">Confirmation of new referral</field>
+
+            <field name="body_html" type="html">
+  <body style="margin: 0; padding: 0; font-family: Arial, sans-serif; color: #333; background-color: #f9f9f9;">
+    <div style="max-width: 600px; margin: 20px auto; background-color: #fff; overflow: hidden;">
+      <div style="background-color: #51ADA8; padding-top: 1rem; padding-bottom: 1rem;">
+        <img src="https://goodhometest.strangled.net/Referral-Odoo/static/src/img/image.png" alt="Referral.ae Logo" style="max-width: 200px; margin-left: 2rem; height: 70px; display: block;" />
+      </div>
+      <div style="padding: 20px 30px; border: 2px solid #51ADA8;">
+        <p style="font-size: 16px; line-height: 1.6; margin: 0 0 15px;">
+          Hello <b><span t-out="object.partner_id.name" /></b>,
+        </p>
+        <p style="font-size: 16px; line-height: 1.6; margin: 0 0 15px;">
+          We’re delighted to let you know that your referral has been successfully created and is now being processed by our team. A dedicated coordinator will reach out shortly to assist you further.
+        </p>
+        <p>For updates or inquiries, please contact us at <span t-out="object.company_id.email" /> or <span t-out="object.company_id.phone" />.</p>
+        <p style="font-size: 16px; line-height: 1.6; margin: 0 0 15px;">
+          We look forward to working with you!
+        </p>
+        <p style="font-size: 16px; line-height: 1.6; margin: 0 0 15px;">
+          Thank you,<br />
+          The <b><span t-out="object.company_id.name" /></b> Team
+        </p>
+      </div>
+    </div>
+  </body>
+</field>
+
+        </record>
+
+        <record id="email_template_referral_co_ordinator" model="mail.template">
+            <field name="name">Referral Submitted Notification</field>
+            <field name="model_id" ref="Referral-Odoo.model_res_users"/>
+            <field name="subject">New Referral Submission</field>
+            <field name="description">Referral submission details</field>
+            <field name="body_html" type="html">
+          
+      
+
+
+
+
+
+
+
+<body style="
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      color: #333;
+      background-color: #f9f9f9;
+    ">
+  <div style="
+        max-width: 600px;
+        margin: 20px auto;
+        background-color: #fff;
+        overflow: hidden;
+      ">
+    <div style="
+          background-color: #51ADA8; padding-top: 1rem; padding-bottom: 1rem;
+        ">
+      <img src="https://goodhometest.strangled.net/Referral-Odoo/static/src/img/image.png" alt="Referral.ae Logo"
+        style="max-width: 200px; height: 70px; margin-left: 2rem; display: block" />
+    </div>
+    <div style="padding: 20px 30px; border: 2px solid #51ADA8;">
+      <div>
+        <div style="font-size: 16px; line-height: 1.6; margin: 0 0 15px">
+          Hello <b><span t-out="object.name"/>,</b>
+        </div>
+        <div style="font-size: 16px; line-height: 1.6; margin: 0 0 15px">
+          We are excited to inform you that a new referral has been submitted
+          by <b></b>. Here are the details of the
+          submission:
+        </div>
+        <h2 style="font-size: 20px; color: #000; margin-bottom: 10px">
+          Referral Information:
+        </h2>
+        <ul style="
+              font-size: 16px;
+              line-height: 1.6;
+              margin: 0 0 15px;
+              padding-left: 20px;
+            ">
+          <li style="margin-bottom: 10px">
+            Client Name : <b><span t-out="ctx.get('service_id') or ''"/></b>
+          </li>
+          <li style="margin-bottom: 10px">
+            Service Requested : <b><span t-out="ctx.get('service_id') or ''"/></b>
+          </li>
+          <li style="margin-bottom: 10px">
+            Submission Date : <b><span t-out="ctx.get('created_date') or ''"/></b>
+          </li>
+          <li style="margin-bottom: 10px">
+            Referral Pattner Name: <b><span t-out="ctx.get('parnter_name') or ''"/></b>
+          </li>
+        </ul>
+        <div style="font-size: 16px; line-height: 1.6; margin: 0 0 15px">
+          Please review the referral within 24 hours. You can access the
+          details and take action by clicking the link below:
+        </div>
+        <a href="https://referral.chickenkiller.com/dashboard" style="color: #0066cc; text-decoration: none">https://referral.chickenkiller.com/dashboard</a>
+      </div>
+
+      <div style="font-size: 16px; line-height: 1.6; margin: 0 0 15px">
+        We look forward to working with you!
+      </div>
+      <div style="font-size: 16px; line-height: 1.6; margin: 0 0 15px">
+        Thank you,<br />
+        The <b><span t-out="object.company_id.name" /></b> Team
+      </div>
+    </div>
+  </div>
+</body>
+
+
+
+
+
+
+
+
+            </field>
+        </record>
+
+    </data>
+</odoo>

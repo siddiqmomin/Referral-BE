@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="view_target_tree" model="ir.ui.view">
+            <field name="name">target.tree</field>
+            <field name="model">service.service.target</field>
+            <field name="arch" type="xml">
+                <tree string="Service Targets">
+                   
+                     <field name="service_name" string="Service" widget="many2one"/>
+                      <field name="target"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_target_form" model="ir.ui.view">
+            <field name="name">target.form</field>
+            <field name="model">service.service.target</field>
+            <field name="arch" type="xml">
+                <form string="Service Target">
+                    <sheet>
+                        <group>
+                            <field name="service_name" string="Service"/>
+                            <field name="target" string="Target"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_service_target" model="ir.actions.act_window">
+            <field name="name">Service Targets</field>
+            <field name="res_model">service.service.target</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem 
+            id="menu_service_target" 
+            name="Services Target" 
+            parent="menu_category_services" 
+            action="action_service_target" 
+        />   
+    </data>
+</odoo>
+

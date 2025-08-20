@@ -1,0 +1,13 @@
+<odoo>
+    <data>
+
+        <record id="ref_term_data_view" model="ref.term">
+
+        </record>
+
+        <record id="ref_policy_data_view" model="ref.policy">
+
+        </record>
+
+    </data>
+</odoo>

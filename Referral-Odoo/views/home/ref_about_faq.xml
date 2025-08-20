@@ -1,0 +1,52 @@
+<odoo>
+     
+
+    <record id="view_aboutus_faq_form" model="ir.ui.view">
+        <field name="name">ref.faq.aboutus.form</field>
+        <field name="model">ref.faq.aboutus</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                             
+                            <field name="heading"/>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="faq_lines">
+                                <tree>
+                                    <field name="question"/>
+                                </tree>
+                                <form>
+                                    <sheet>
+                                        <group>
+                                            <field name="question"/>
+                                            <field name="answer"/>
+                                             
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ref_aboutus_faq" model="ir.actions.act_window">
+        <field name="name">About Us faq</field>
+        <field name="res_model">ref.faq.aboutus</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'edit': 1,'create': 0}</field>
+        <field name="res_id" ref="Referral-Odoo.default_ref_about_us_faq"/> 
+    </record>
+
+    <menuitem 
+        id="menu_about_us_banners_faq" 
+        name="FAQ" 
+        parent="menu_about_us"
+        action="action_ref_aboutus_faq"
+    />
+</odoo>

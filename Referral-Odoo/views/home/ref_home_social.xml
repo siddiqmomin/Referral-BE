@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+
+     <record id="view_reference_home_social_tree" model="ir.ui.view">
+        <field name="name">reference.home.social.tree</field>
+        <field name="model">reference.home.social</field>
+        <field name="arch" type="xml">
+            <tree string="Social media" editable="bottom" >
+                <field name="sequence_number" widget="handle"/>
+                <field name="icon"  widget="image" options="{'size': [100, 100]}"/>
+                <field name="name"/>
+                <field name="link"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_refferal_home_social" model="ir.actions.act_window">
+        <field name="name">Social media</field>
+        <field name="res_model">reference.home.social</field>
+        <field name="view_mode">tree</field>
+    </record>
+  
+       <menuitem 
+        id="menu_refferal_home_social" 
+        name="Social media" 
+        parent="menu_home_sub" 
+        action="action_refferal_home_social"
+        sequence="3"/>
+</odoo>

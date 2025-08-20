@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="action_ref_ranges" model="ir.actions.act_window">
+        <field name="name">Prize Ranges</field>
+        <field name="res_model">ref.ranges</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_ref_ranges"
+              name="Prize Ranges"
+              parent="menu_category_services"
+              action="action_ref_ranges"/>
+</odoo>

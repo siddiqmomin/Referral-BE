@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="default_ref_sign_login_us" model="ref.sign.data">
+        <field name="title">Login Assets</field>
+    </record>
+</odoo>

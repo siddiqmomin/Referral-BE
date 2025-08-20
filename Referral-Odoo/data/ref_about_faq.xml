@@ -1,0 +1,9 @@
+<odoo>
+    <data>
+
+        <record id= "default_ref_about_us_faq" model="ref.faq.aboutus">
+
+        </record>
+
+    </data>
+</odoo>

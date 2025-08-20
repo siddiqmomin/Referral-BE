@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+      
+        <record id="view_ref_blog_form" model="ir.ui.view">
+            <field name="name">ref.faq.form</field>
+            <field name="model">blog.heading</field>
+            <field name="arch" type="xml">
+                <form string="Blog">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            
+                        </group>
+                        <notebook>
+                            <page string="blog Lines">
+                                <field name="section" widget="one2many_list">
+                                    <tree string="FAQ Lines" editable="bottom">
+                                        <field name="name"/>
+                                        <field name="slug"/>
+                                        <field name="date"/>
+                                        <field name="categories"  widget="many2one"/>
+                                        <field name="description"/>
+                                        <field name="image" widget="image" options="{'size': [250, 250]}"/>
+ 
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        
+        <record id="action_ref_blog" model="ir.actions.act_window">
+            <field name="name">Blog</field>
+            <field name="res_model">blog.heading</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_ref_blog_form"/>
+            <field name="target">current</field>
+
+         <field name="context">{'edit': 1,'create': 0,'delete':0}</field>
+         <field name="res_id" ref="Referral-Odoo.ref_blog_data_view" />
+
+
+            
+        </record>
+          <menuitem 
+       id="menu_ref_blogs" 
+       name="Blogs" 
+       parent="menu_home_sub" 
+       sequence="16"/>
+        
+        <menuitem 
+           id="menu_ref_blog" 
+           name="Blog" 
+           parent="menu_ref_blogs"
+           action="action_ref_blog"
+           sequence="1"
+        />
+
+      
+    </data>
+</odoo>

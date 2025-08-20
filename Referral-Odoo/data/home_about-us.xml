@@ -1,0 +1,9 @@
+<odoo>
+    <data>
+
+        <record id="about_us_data_view" model="about.us">
+
+        </record>
+
+    </data>
+</odoo>

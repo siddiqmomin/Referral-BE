@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+
+        <record id="email_template_cotacts_client" model="mail.template">
+            <field name="name">c</field>
+            <field name="model_id" ref="Referral-Odoo.model_reference_contactus"/>
+            <field name="subject">Thank you for contacting us!</field>
+            <field name="description">From submitted sucessfully</field>
+            <field name="body_html" type="html">
+  
+    
+               
+                    <body style="margin: 0; padding: 0; font-family: Arial, sans-serif; color: #333; background-color: #f9f9f9;">
+                        <div style="max-width: 600px; margin: 20px auto; background-color: #fff; overflow: hidden;">
+                            <div style="background-color: #51ADA8; padding-top: 1rem; padding-bottom: 1rem;">
+                                <img src="https://goodhometest.strangled.net/Referral-Odoo/static/src/img/image.png" 
+                                     alt="Referral.ae Logo" 
+                                     style="max-width: 200px; height: 70px; margin-left: 2rem; display: block" />
+                            </div>
+                            <div style="padding: 20px 30px; border: 2px solid #51ADA8;">
+                                <p style="font-size: 16px; line-height: 1.6; margin: 0 0 15px;">Dear <span t-out="object.name" />,</p>
+                                <p style="font-size: 16px; line-height: 1.6; margin: 0 0 15px;">
+                                    Thank you for reaching out! We've received your message and will get back to you soon.
+                                </p>
+                                <p style="font-size: 16px; line-height: 1.6; margin: 0 0 15px;">
+                                Best regards,<br />
+                                The <t t-out="ctx.get('company_name')"/> Team
+                            </p>
+                            </div>
+                            
+                            
+                        </div>
+                    </body>
+               
+            </field>
+        </record>
+
+   <record id="email_template_contactus_admin" model="mail.template">
+    <field name="name">Contact  Template</field>
+    <field name="model_id" ref="Referral-Odoo.model_reference_contactus"/>
+    <field name="subject">New Contact Inquiry Received</field>
+    <field name="description">From submitted sucessfully</field>
+    <field name="body_html" type="html">
+      
+        <html>
+            <body>
+                <p>Hello Admin,</p>
+                <p>You received a new contact request:</p>
+                <ul>
+                    <li>Name:  <span t-out="object.name"/> <span t-out="object.last_name" /></li>
+                    <li>Email: <span t-out="object.email"/></li>
+                    <li>Phone: <span t-out="object.phone"/></li>
+                    <li>Message: <span t-out="object.message"/></li>
+                </ul>
+            </body>
+        </html>
+       
+    </field>
+</record>
+
+
+
+    </data>
+</odoo>

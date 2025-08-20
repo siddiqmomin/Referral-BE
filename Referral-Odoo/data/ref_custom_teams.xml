@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="default_ref_record_teams" model="ref.teams">
+        <field name="title">Teams</field>
+    </record>
+</odoo>

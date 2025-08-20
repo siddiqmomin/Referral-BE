@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+      
+        <record id="view_ref_faq_form" model="ir.ui.view">
+            <field name="name">ref.faq.form</field>
+            <field name="model">ref.faq</field>
+            <field name="arch" type="xml">
+                <form string="FAQ">
+                    <sheet>
+                        <group>
+                            <field name="heading"/>
+                            
+                        </group>
+                        <notebook>
+                            <page string="FAQ Lines">
+                                <field name="faq_lines" widget="one2many_list">
+                                    <tree string="FAQ Lines" editable="bottom">
+                                        <field name="question"/>
+                                        <field name="answer"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        
+        <record id="action_ref_faq" model="ir.actions.act_window">
+            <field name="name">FAQ</field>
+            <field name="res_model">ref.faq</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_ref_faq_form"/>
+            <field name="target">current</field>
+
+         <field name="context">{'edit': 1,'create': 0,'delete':0}</field>
+         <field name="res_id" ref="Referral-Odoo.ref_faq_data_view" />
+
+
+            
+        </record>
+        
+        
+        <menuitem 
+           id="menu_ref_faq" 
+           name="FAQ" 
+           parent="menu_home_sub"
+           action="action_ref_faq"
+        />
+
+
+
+        <!-- <record id="ref_testimonial_tree_view" model="ir.ui.view">
+            <field name="name">view.tree.testimonial</field>
+            <field name="model">ref.homepage.testimonial</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name_of_reviewer"/>
+                    <field name="star_rating" widget="priority" readonly="True"/>
+                </tree>
+            </field>
+        </record> -->
+
+        <record id="ref_testimonial_form_view" model="ir.ui.view">
+            <field name="name">ref.view.form.testimonial</field>
+            <field name="model">ref.homepage.testimonial.heading</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="heading"/>
+                            <field name="is_active"/>
+                            <field name="test_lines">
+                                <!-- <group> -->
+                                    <!-- <field name="name_of_reviewer"/>
+                                    <field name="social_media_icon" widget="image"/>
+                                    <field name="social_media_icon_alternate_text"/>
+                                    <field name="social_media_link" widget="url"/>
+                                    <field name="review" widget="text"/>
+                                    <field name="star_rating" widget="priority"/> -->
+                                <!-- </group> -->
+                            </field>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="ref_action_testimonial" model="ir.actions.act_window">
+            <field name="name">Ref Testimonials</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">ref.homepage.testimonial.heading</field>
+            <field name="view_mode">form</field>
+            <field name="context">{}</field>
+            <field name="context">{'edit': 1,'create': 0,'delete':0}</field>
+            <field name="res_id" ref="Referral-Odoo.ref_test_data_view" />
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first testimonial!
+                </p>
+            </field>
+        </record>
+
+        <menuitem name="Testimonials"  action="ref_action_testimonial" id="ref_custom_menu_testimonial" parent="menu_home_sub"/>
+    </data>
+</odoo>

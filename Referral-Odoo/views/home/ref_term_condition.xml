@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+      
+        <record id="view_ref_term_form" model="ir.ui.view">
+            <field name="name">ref.te.form</field>
+            <field name="model">ref.term</field>
+            <field name="arch" type="xml">
+                <form string="FAQ">
+                    <sheet>
+                        <group>
+                            <field name="heading"/>
+                            <field name="image" widget="image" options="{'size': [100, 100]}"/>
+
+                            
+                        </group>
+                        <notebook>
+                            <page string="Term Lines">
+                                <field name="faq_lines" widget="one2many_list">
+                                    <tree string="term Lines" editable="bottom">
+                                        <field name="question"/>
+                                        <field name="answer"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        
+        <record id="action_ref_term" model="ir.actions.act_window">
+            <field name="name">Term</field>
+            <field name="res_model">ref.term</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_ref_term_form"/>
+            <field name="target">current</field>
+
+         <field name="context">{'edit': 1,'create': 0,'delete':0}</field>
+         <field name="res_id" ref="Referral-Odoo.ref_term_data_view" />
+
+
+            
+        </record>
+        
+        
+        <menuitem 
+           id="menu_ref_term" 
+           name="Term and Condition" 
+           parent="ref_menu_banner_root"
+           action="action_ref_term"
+        />
+
+
+
+        <record id="view_ref_policy_form" model="ir.ui.view">
+            <field name="name">ref.policy.form</field>
+            <field name="model">ref.policy</field>
+            <field name="arch" type="xml">
+                <form string="FAQ">
+                    <sheet>
+                        <group>
+                            <field name="heading"/>
+                            <field name="image" widget="image" options="{'size': [100, 100]}"/>
+
+                            
+                        </group>
+                        <notebook>
+                            <page string="Term Lines">
+                                <field name="faq_lines" widget="one2many_list">
+                                    <tree string="term Lines" editable="bottom">
+                                        <field name="question"/>
+                                        <field name="answer"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        
+        <record id="action_ref_policy" model="ir.actions.act_window">
+            <field name="name">Term</field>
+            <field name="res_model">ref.policy</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_ref_policy_form"/>
+            <field name="target">current</field>
+
+         <field name="context">{'edit': 1,'create': 0,'delete':0}</field>
+         <field name="res_id" ref="Referral-Odoo.ref_policy_data_view" />
+
+
+            
+        </record>
+        
+        
+        <menuitem 
+           id="menu_ref_policy" 
+           name="Privacy and Policy" 
+           parent="ref_menu_banner_root"
+           action="action_ref_policy"
+        />
+    </data>
+</odoo>

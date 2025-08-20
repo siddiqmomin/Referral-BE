@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View -->
+    <record id="ref_view_newsletter_form" model="ir.ui.view">
+        <field name="name">newsletter.form</field>
+        <field name="model">ref.newsletter</field>
+        <field name="arch" type="xml">
+            <form string="Newsletter">
+                <sheet>
+                    <group>
+                        <field name="heading" />
+                        <field name="subheading" />
+                        <field name="bgimage" widget="image" />
+                        <field name="image" widget="image" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="ref_view_newsletter_tree" model="ir.ui.view">
+        <field name="name">newsletter.tree</field>
+        <field name="model">ref.newsletter</field>
+        <field name="arch" type="xml">
+            <tree string="Newsletter">
+                <field name="heading" />
+                <field name="subheading" />
+            </tree>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="ref_action_newsletter" model="ir.actions.act_window">
+        <field name="name">Newsletter</field>
+        <field name="res_model">ref.newsletter</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem
+        id="menu_newsletter_root"
+        name="Newsletter"
+        parent="menu_home_sub"
+        action="ref_action_newsletter"
+    />
+</odoo>

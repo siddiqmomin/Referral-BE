@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <record id="default_contact_us_record" model="reference.contactus.record">
+        
+    </record>
+</odoo>

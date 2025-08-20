@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <menuitem 
+        id="ref_menu_banner_root" 
+        name="Referral" 
+        sequence="1"/>
+
+    
+   
+
+</odoo>

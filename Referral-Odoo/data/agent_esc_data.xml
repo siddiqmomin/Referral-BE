@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        
+
+        <record id="new_email_agent_escalation" model="mail.template">
+            <field name="name"> agent escalation</field>
+            <field name="model_id" ref="Referral-Odoo.model_res_users"/>
+            <field name="subject">Agent escalation</field>
+            <field name="description">Agent escalation when leads status action</field>
+            <field name="body_html" type="html">
+  
+<body style="
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      color: #333;
+      background-color: #f9f9f9;
+    ">
+  <div style="
+        max-width: 600px;
+        margin: 20px auto;
+        background-color: #fff;
+        overflow: hidden;
+      ">
+    <div style=" background-color: #51ADA8; padding-top: 1rem; padding-bottom: 1rem;">
+      <img src="https://goodhometest.strangled.net/Referral-Odoo/static/src/img/image.png"
+       alt="Referral.ae Logo" 
+       style="max-width: 200px; height: 70px; margin-left: 2rem; display: block" />
+    </div>
+    <div style="padding: 20px 30px; border: 2px solid #51ADA8;">
+      <div>
+        <div style="font-size: 16px; line-height: 1.6; margin: 0 0 15px">
+          Hello <b> <t t-out="object.name" />,</b>
+        </div>
+        <div style="font-size: 16px; line-height: 1.6; margin: 0 0 15px">
+           <b><span t-out="ctx.get('message') or ''"/></b> <a href="" style="color: #0066cc; text-decoration: none"> <span t-out="object.company_id.email" /></a>
+        </div>
+      </div>
+      <div style="font-size: 16px; line-height: 1.6; margin: 0 0 15px">
+        Thank you,<br />
+        The <b> <span t-out="object.company_id.name" /></b> Team
+      </div>
+    </div>
+  </div>
+</body>
+            </field>
+        </record>
+    </data>
+</odoo>

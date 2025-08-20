@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+     <record id="view_refferal_info_section_tree" model="ir.ui.view">
+        <field name="name">reference.home.info.section.tree</field>
+        <field name="model">reference.home.info.section</field>
+        <field name="arch" type="xml">
+            <tree string="Info Section">
+                <field name="sequence_number" widget="handle"/>
+                <field name="slogan"/>
+                <field name="heading"/>
+                <field name="subheading"/>
+                <field name="image_position"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="view_refferal_info_section_form" model="ir.ui.view">
+        <field name="name">reference.home.info.section.form</field>
+        <field name="model">reference.home.info.section</field>
+        <field name="arch" type="xml">
+            <form string="Info Section">
+                <sheet>
+                    <group>
+                        <field name="slogan"/>
+                        <field name="heading"/>
+                        <field name="subheading"/>
+                        <field name="image_position" widget="selection_badge"/>
+                        <field name="image" widget="image"/>
+                    </group> 
+                </sheet>       
+            </form>
+        </field>
+    </record>
+
+
+
+    <record id="action_refferal_info_section" model="ir.actions.act_window">
+        <field name="name">Information Section</field>
+        <field name="res_model">reference.home.info.section</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+  
+       <menuitem 
+        id="menu_info_section_sub" 
+        name="Info Section" 
+        parent="menu_home_sub" 
+        action="action_refferal_info_section"
+        sequence="2"/>
+</odoo>

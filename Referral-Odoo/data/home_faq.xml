@@ -1,0 +1,13 @@
+<odoo>
+    <data>
+
+        <record id="ref_faq_data_view" model="ref.faq">
+
+        </record>
+
+        <record id="ref_test_data_view" model="ref.homepage.testimonial.heading">
+
+        </record>
+
+    </data>
+</odoo>

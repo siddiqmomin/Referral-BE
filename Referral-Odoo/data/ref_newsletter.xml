@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="ref_mailing_list_data" model="mailing.list">
+            <field name="name">Referral Newsletter</field>
+            <field name="is_public">True</field>
+        </record>
+    </data>
+</odoo>

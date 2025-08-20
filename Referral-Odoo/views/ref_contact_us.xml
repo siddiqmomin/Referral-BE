@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <data>
+
+
+        <record id="action_contactus_page" model="ir.actions.act_window">
+            <field name="name">Contact Us page</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">reference.contactus.record</field>
+            <field name="view_mode">form</field>
+            <field name="target">current</field>
+            <field name="context">{'edit': 1,'create': 0}</field>
+            <field name="res_id" ref="Referral-Odoo.default_contact_us_record"/> 
+        </record>
+        
+        <record id="action_contactus_form" model="ir.actions.act_window">
+            <field name="name">Contact Form</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">reference.contactus</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No data yet
+                </p>
+            </field>
+        </record>
+        
+        <menuitem
+        id="ref_menu_contactus" 
+        name="Contact us" 
+        parent="ref_menu_banner_root"
+        />
+
+        <menuitem
+        id="ref_menu_contact_form" 
+        action="action_contactus_form"
+        parent="ref_menu_contactus"
+        />
+
+        <menuitem
+        id="ref_menu_contact_page" 
+        action="action_contactus_page"
+        parent="ref_menu_contactus"
+      />
+
+    </data>
+</odoo>

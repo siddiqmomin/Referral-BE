@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="res_partner_ref_form" model="ir.ui.view">
+            <field name="name">res.partner.form</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='category_id']" position="after" >
+                <label for="is_published" class="o_field_label_bold"/>
+                <div>
+                    <field name="is_published"  widget="boolean_toggle" />
+                </div>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>
+
+<!-- <xpath expr="//form//sheet" position="inside">
+    <field name="is_published" string="Is Published"/>
+</xpath> -->

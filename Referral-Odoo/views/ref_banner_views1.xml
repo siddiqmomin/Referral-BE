@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    
+    <record id="view_banner_groups_form" model="ir.ui.view">
+        <field name="name">banner.group.form</field>
+        <field name="model">banner.groups</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        
+                        <!-- <field name="name"/>
+                        <field name="description"/> -->
+
+                       
+                        <field name="banner_ids" widget="one2many_list" mode="tree,form">
+                            <tree editable="bottom">
+                                
+                                <field name="title"/>
+                                <field name="subtitle"/>
+                                <field name="image" widget="image" options="{'size': (100, 100)}" />
+                                <field name="button_text"/>
+                                <field name="button_link"/>
+                            </tree>
+                            <form>
+                                <group>
+                                    <field name="slogan"/>
+                                    <field name="title"/>
+                                    <field name="subtitle"/>
+                                     <field name="image" widget="image" options="{'size': (100, 100)}" />
+                                    <field name="button_text"/>
+                                    <field name="button_link"/>
+                                </group>
+                            </form>
+                        </field>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    
+    <record id="action_banner_groups_management" model="ir.actions.act_window">
+        <field name="name">Banner Groups</field>
+        <field name="res_model">banner.groups</field>
+        <field name="view_mode">form,tree</field>
+        <field name="target">current</field>
+        <field name="context">{'edit': 1,'create': 0}</field>
+        <field name="res_id" ref="Referral-Odoo.banner_groups_us_record"/> 
+
+    </record>
+
+   
+    <menuitem 
+        id="menu_home_sub" 
+        name="Home" 
+        parent="ref_menu_banner_root" 
+        sequence="2"/>
+
+    <menuitem 
+        id="menu_banner_groups" 
+        name="Banners" 
+        parent="menu_home_sub" 
+        action="action_banner_groups_management"
+        sequence="6"/>
+</odoo>

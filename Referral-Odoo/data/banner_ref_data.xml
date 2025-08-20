@@ -1,0 +1,9 @@
+<odoo>
+    <data>
+
+        <record id="banner_groups_us_record" model="banner.groups">
+
+        </record>
+
+    </data>
+</odoo>

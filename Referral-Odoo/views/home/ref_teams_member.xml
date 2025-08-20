@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- <record id="view_ref_teams_memberes_form" model="ir.ui.view">
+        <field name="name">ref.teams.memberes.form</field>
+        <field name="model">ref.teams.memberes</field>
+        <field name="arch" type="xml">
+            <form string="Team Members">
+                <group>
+                    <field name="name"/>
+                    <field name="designation"/>
+                    <field name="description"/>
+                    <field name="image" widget="image"/>
+                    <field name="alter_image" widget="image"/>
+                    <field name="title"/>
+                    <field name="social_media_link"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ref_teams_memberes_tree" model="ir.ui.view">
+        <field name="name">ref.teams.memberes.tree</field>
+        <field name="model">ref.teams.memberes</field>
+        <field name="arch" type="xml">
+            <tree string="Team Members">
+                <field name="name"/>
+                <field name="designation"/>
+                <field name="description"/>
+                <field name="image" widget="image"/>
+                <field name="alter_image" widget="image"/>
+                <field name="title"/>
+                <field name="social_media_link"/>
+            </tree>
+        </field>
+    </record> -->
+
+
+
+    <record id="action_ref_teams_memberes" model="ir.actions.act_window">
+        <field name="name">Team Members</field>
+        <field name="res_model">ref.teams.memberes</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+
+    <menuitem id="menu_category_teams_members"
+              name="Team Members"
+              parent="menu_category_teams"
+              action="action_ref_teams_memberes"/>
+</odoo>

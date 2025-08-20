@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <record id="res_users_form_inherit" model="ir.ui.view">
+            <field name="name">res.users.form.inherit</field>
+            <field name="model">res.users</field>
+            <field name="inherit_id" ref="base.view_users_form"/>
+            <field name="arch" type="xml">
+              <xpath expr="//field[@name='login']" position="after"> 
+              <group>                   
+                    <field name="id" readonly="1" />
+                    <field name="token"/>
+                    <field name="role"/> 
+                    <field name="otp"/> 
+                    <field name="service_type"/>
+                    <field name="busines_name"/>
+                    <field name="busines_type"/>
+                    <field name="total_withdraw"/>
+                    <field name="total_commission"/>
+                    <field name="total_pending"/>
+                    <field name="bank_name"/>
+                    <field name="account_name"/>
+                     <field name="ifsc_code"/>
+                    <field name="iban"/>
+                    <field name="swift_bic_code"/>
+                    <field name="account_type"/>
+                    <field name="account_holder_name"/>
+                    <field name="other_bussiness"/>
+                    <field name="term_condition"/>
+                    <field name="my_coordinate"/>
+
+                    
+ 
+                    </group>    
+                </xpath>
+                <notebook position="inside">
+                    <page name="user_docs" string="Documents">
+                        <field name="user_doc_ids">
+                            <tree>
+                                <field name="doc_name" string="Name" />
+                                <field name="display_validity" string="Validity" decoration-success="display_validity == 'Validated'" decoration-warning="display_validity == 'Not Validated'" widget="badge" />
+                            </tree>
+                        </field>
+                    </page>
+                </notebook>
+                <notebook position="inside">
+                    <page name="statement_ids" string="statement_ids">
+                        <field name="statement_ids">
+                            <tree>
+                                <field name="lead_id"/>
+                                <field name="commission" />
+                            </tree>
+                        </field>
+                    </page>
+                </notebook>
+
+                <notebook position="inside">
+                    <page name="user_escalation">
+                        <field name="user_escalation">
+                            <tree>
+                                <field name="lead_id"/>
+                                <field name="number" />
+                                <field name="message"/>
+                            </tree>
+                        </field>
+                    </page>
+                    <page name="kyc_docs" string="KYC Documents">
+                        <field name="res_users_docs_kyc">
+                            <tree>
+                                <field name="user_id"/>
+                                <field name="document" />
+                                 <field name="doc_name" string="Name" />
+                            </tree>
+                        </field>
+                    </page>
+                </notebook>
+            </field>
+        </record>
+    </data>
+</odoo>

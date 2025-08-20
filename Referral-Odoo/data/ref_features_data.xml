@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="ref_features_data_view" model="ref.features">
+ 
+        </record>
+    </data>
+</odoo>

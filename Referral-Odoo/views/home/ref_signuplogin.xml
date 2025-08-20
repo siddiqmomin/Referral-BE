@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Form View -->
+    <record id="view_res_sign_form_custom" model="ir.ui.view">
+        <field name="name">res.sign.form.custom</field>
+        <field name="model">ref.sign.data</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group> 
+                        <field name="title"/>
+                        <field name="heading"/>
+                        <field name="slogan"/>
+                        <field name="description"/>
+                        <field name="back_image"   widget="image"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_res_signup" model="ir.actions.act_window">
+        <field name="name">Data</field>
+        <field name="res_model">ref.sign.data</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'edit': 1,'create': 0}</field>
+        <field name="res_id" ref="Referral-Odoo.default_ref_sign_login_us"/> 
+    </record>
+
+    <!-- Menu Item -->
+    <menuitem  
+            id="ref_sign_partner_data" 
+            name="SignupData" 
+            parent="ref_menu_banner_root"  
+            action="action_res_signup"/>
+</odoo>

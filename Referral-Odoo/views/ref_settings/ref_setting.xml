@@ -1,0 +1,46 @@
+<odoo>
+
+    <!-- <record id="res_config_settings_view_form_ref" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.ref</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Referral" string="Referral" name="ref" >
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="crm_config_settings_actions" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_id" ref="res_config_settings_view_form_ref"/>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module' : 'Referral-Odoo', 'bin_size': False}</field>
+    </record> -->
+
+    <record id="base_company_form_view_inherit_referral_company" model="ir.ui.view">
+        <field name="name">base.company.form.view.inherit.referral.company</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+        <xpath expr="//div[@id='companies']" position="before">
+            <div id="referral_company">
+                <block title="Company for The Referral" name="referral_company_container">
+                    <group >
+                        <field name="referral_comapany_id"/>
+                        <field name="partner_commission"/>
+                        <field name="agent_commission"/>
+                        <field name="total_target"/>
+                        <field name="lead_escalation"/>
+                        <field name="partner_lost_lead"/>
+                    </group>
+                    
+                </block>
+            </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

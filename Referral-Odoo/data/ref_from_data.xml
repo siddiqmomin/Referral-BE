@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="default_ref_from_data" model="referral.assetform">
+        <field name="title">form Assets</field>
+    </record>
+</odoo>

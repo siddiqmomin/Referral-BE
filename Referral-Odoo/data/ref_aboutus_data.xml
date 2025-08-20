@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="default_ref_about_us" model="ref.aboutus">
+        <field name="title">Banner</field>
+    </record>
+</odoo>

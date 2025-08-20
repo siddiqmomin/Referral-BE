@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="view_steps_tree" model="ir.ui.view">
+            <field name="name">steps.tree</field>
+            <field name="model">steps.steps</field>
+            <field name="arch" type="xml">
+                <tree string="Steps">
+                    <field name="name"/>
+                    <!-- <field name="step_image"/>
+                    <field name="title"/>
+                    <field name="description"/>
+                    <field name="link"/> -->
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_steps_form" model="ir.ui.view">
+            <field name="name">steps.form</field>
+            <field name="model">steps.steps</field>
+            <field name="arch" type="xml">
+                <form string="Steps">
+                <sheet>
+                    <group>
+                      <group>
+                        <field name="name"/>
+                        <field name="step_image"  widget="image"/> 
+                        <field name="title"/>
+                        <field name="description"/>
+                        <field name="link"/>
+                        </group>
+                    </group> 
+                </sheet>       
+                </form>
+            </field>
+        </record>
+
+        <record id="action_steps" model="ir.actions.act_window">
+            <field name="name">Steps</field>
+            <field name="res_model">steps.steps</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem 
+          id="menu_steps_root"
+          name="Steps" 
+          parent="ref_menu_banner_root" 
+          sequence="6"
+          />
+
+         <menuitem 
+          id="menu_steps_root_1"
+          name="Steps" 
+          parent="menu_steps_root" 
+          sequence="7"
+          />  
+
+          <menuitem 
+          id="menu_steps_root_2"
+          name="Steps" 
+          parent="menu_steps_root_1" 
+          action="action_steps"
+          sequence="8"
+          />   
+    </data>
+</odoo>

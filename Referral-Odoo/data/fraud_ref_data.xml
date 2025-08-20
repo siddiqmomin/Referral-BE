@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+
+        <record id="new_emai_referral_partner_fraud" model="mail.template">
+            <field name="name">Referral Partner Fraud</field>
+            <field name="model_id" ref="Referral-Odoo.model_res_users" />
+            <field name="subject">Referral Partner Fraud</field>
+            <field name="description">Referral Partner Fraud Action</field>
+            <field name="body_html" type="html">
+                <body style="margin: 0; padding: 0; font-family: Arial, sans-serif; color: #333; background-color: #f9f9f9;">
+                    <div style="max-width: 600px; margin: 20px auto; background-color: #fff; overflow: hidden;">
+                        <div style="background-color: #51ADA8; padding-top: 1rem; padding-bottom: 1rem;">
+                            <img src="https://goodhometest.strangled.net/Referral-Odoo/static/src/img/image.png"
+                                 alt="Referral.ae Logo" 
+                                 style="max-width: 200px; height: 70px; margin-left: 2rem; display: block" />
+                        </div>
+                        <div style="padding: 20px 30px; border: 2px solid #51ADA8;">
+                            <div>
+                                <div style="font-size: 16px; line-height: 1.6; margin: 0 0 15px">
+                                    Hello <b><t t-out="object.name" />,</b>
+                                </div>
+                                <div style="font-size: 16px; line-height: 1.6; margin: 0 0 15px">
+                                    We hope this message finds you well.<br/><br/>
+                                    After a review of your profile and activities within our referral program,
+                                    we have decided to terminate your partnership with <b><span t-out="object.company_id.name" /></b>, 
+                                    effective immediately.<br/><br/>
+                                    Your account will be deactivated, and any pending matters will be reviewed 
+                                    and addressed as per our agreement. For further assistance, please feel free to reach out to 
+                                     <a href="" style="color: #0066cc; text-decoration: none"> <span t-out="object.company_id.email" /></a>
+                                    We appreciate your past contributions and thank you for your understanding.
+                                </div>
+                            </div>
+                            <div style="font-size: 16px; line-height: 1.6; margin: 0 0 15px">
+                                Thank you,<br />
+                                The <b><span t-out="object.company_id.name" /></b> Team
+                            </div>
+                        </div>
+                    </div>
+                </body>
+            </field>
+        </record>
+
+        <record id="new_emai_referral_partner_approve" model="mail.template">
+            <field name="name">Referral Partner approve</field>
+            <field name="model_id" ref="Referral-Odoo.model_res_users" />
+            <field name="subject">Referral Partner approve</field>
+            <field name="description">Referral Partner approve Action</field>
+            <field name="body_html" type="html">
+                <body style="margin: 0; padding: 0; font-family: Arial, sans-serif; color: #333; background-color: #f9f9f9;">
+                    <div style="max-width: 600px; margin: 20px auto; background-color: #fff; overflow: hidden;">
+                        <div style="background-color: #51ADA8; padding-top: 1rem; padding-bottom: 1rem;">
+                            <img src="https://goodhometest.strangled.net/Referral-Odoo/static/src/img/image.png"
+                                 alt="Referral.ae Logo" 
+                                 style="max-width: 200px; height: 70px; margin-left: 2rem; display: block" />
+                        </div>
+                        <div style="padding: 20px 30px; border: 2px solid #51ADA8;">
+                            <div>
+                                <div style="font-size: 16px; line-height: 1.6; margin: 0 0 15px">
+                                    Hello <b><t t-out="object.name" />,</b>
+                                </div>
+                                <div style="font-size: 16px; line-height: 1.6; margin: 0 0 15px">
+                                    After a review of your profile and activities within our referral program, we are pleased to inform you that your partnership with <b><span t-out="object.company_id.name" /></b>, 
+                                    has been activated.<br/><br/>
+                                    Your account is now active, and you can begin referring clients and earning rewards as per the terms of our agreement. If you have any questions or need further assistance, please feel free to reach out to  
+                                     <a href="" style="color: #0066cc; text-decoration: none"> <span t-out="object.company_id.email" /></a>
+                                    We look forward to a successful partnership with you.
+                                </div>
+                            </div>
+                            <div style="font-size: 16px; line-height: 1.6; margin: 0 0 15px">
+                                Thank you,<br />
+                                The <b><span t-out="object.company_id.name" /></b> Team
+                            </div>
+                        </div>
+                    </div>
+                </body>
+            </field>
+        </record>
+    </data>
+</odoo>
