@@ -1,0 +1,3 @@
+Referral-Odoo ---> This folder has our custom code. Put this code in odoo as a addons and run odoo.
+
+tgh_ref_dev_2025-08-20_07-33-22   ---> This folder has sql file and all filestore. Make Zip of (tgh_ref_dev_2025-08-20_07-33-22) that folder and Restore database in odoo
